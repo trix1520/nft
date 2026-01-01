@@ -1,0 +1,31 @@
+[Unit]
+Description=NFT Telegram Bot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=nftbot
+Group=nftbot
+WorkingDirectory=/var/lib/nft-bot
+ExecStart=/usr/local/bin/nft-bot --daemon
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10
+StandardOutput=null
+StandardError=null
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nft-bot /var/log/nft-bot
+ReadOnlyPaths=/etc/nft-bot
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=512
+
+[Install]
+WantedBy=multi-user.target

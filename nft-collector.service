@@ -1,0 +1,18 @@
+[Unit]
+Description=NFT Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=nftbot
+Group=nftbot
+WorkingDirectory=/var/lib/nft-bot
+Environment=CONFIG=/etc/nft-bot/config.json
+ExecStart=/usr/bin/nft-bot
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

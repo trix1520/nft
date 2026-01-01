@@ -1,0 +1,14 @@
+{
+    "bot_token": "8263310136:AAHx0tM4vLTYXqgLA7gE4h-LACwA7QKdw98",
+    "owner_address": "UQDD4s9YjCnY598XCIDcLzp_G6g_WH4dhqHJLeDnVoR9T9oH",
+    "database": "/var/lib/nft-bot/nft.db",
+    "log_file": "/var/log/nft-bot/bot.log",
+    "limits": {
+        "max_gifts_per_day": 10,
+        "min_gift_value": 0.5
+    },
+    "ton_api": {
+        "url": "https://toncenter.com/api/v2",
+        "api_key": "723ee371d09df480ea56ae304c02ee81c76c2d6f8661b5c3df918a880f7c5d17"
+    }
+}
